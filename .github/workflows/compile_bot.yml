@@ -105,7 +105,7 @@ jobs:
             fi
           }
 
-          cmake_version=4.4.0
+          cmake_version=4.5.1
           CMAKE_ARCH=$(uname -m)
           wget "https://github.com/Kitware/CMake/releases/download/v${cmake_version}/cmake-${cmake_version}-linux-${CMAKE_ARCH}.sh"
           chmod +x "cmake-${cmake_version}-linux-${CMAKE_ARCH}.sh"
@@ -185,7 +185,7 @@ jobs:
         if: ${{ inputs.use_ffmpeg || inputs.use_ffmpeg_dynamic || inputs.use_opencv || inputs.use_onnxruntime || inputs.libpiper_static_onnxruntime}}
         run: |
           ARCH=$([ "$(uname -m)" = "aarch64" ] && echo "arm64" || echo "x64")
-          wget -O 7zip.tar.xz "https://github.com/ip7z/7zip/releases/download/26.01/7z2601-linux-${ARCH}.tar.xz"
+          wget -O 7zip.tar.xz "https://github.com/ip7z/7zip/releases/download/26.06/7z2601-linux-${ARCH}.tar.xz"
           mkdir -p 7zip
           tar -xf 7zip.tar.xz -C 7zip
           sudo install -m 755 7zip/7zz /usr/local/bin/7z
